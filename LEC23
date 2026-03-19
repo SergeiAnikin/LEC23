@@ -1,0 +1,63 @@
+#include <iostream>
+#include <iomanip>
+#include <vector>
+#include <clocale>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    const int ARRAY_SIZE = 5;
+    vector<double> numbers(ARRAY_SIZE);
+
+    cout << "Введите " << ARRAY_SIZE << " чисел:" << endl;
+    for (int i = 0; i < ARRAY_SIZE; i++) {
+        cout << "Число " << i + 1 << ": ";
+        cin >> numbers[i];
+    }
+
+    cout << endl;
+
+    for (int tableNum = 0; tableNum < ARRAY_SIZE; tableNum++) {
+        double num = numbers[tableNum];
+
+        cout << "| Таблица: " << tableNum + 1 << " |" << endl;
+        cout << "|---" << endl;
+        cout << "| Число | Пример | Результат |" << endl;
+        cout << "|---|---|---|" << endl;
+
+        for (int op = 0; op < 4; op++) {
+            cout << "| " << num << " | ";
+
+            if (op == 0) {
+                cout << num << " + " << num << " | ";
+                cout << num + num;
+            }
+            else if (op == 1) {
+                cout << num << " - " << num << " | ";
+                cout << num - num;
+            }
+            else if (op == 2) {
+                if (num != 0) {
+                    cout << num << " / " << num << " | ";
+                    cout << num / num;
+                }
+                else {
+                    cout << num << " / " << num << " | ";
+                    cout << "ошибка (деление на 0)";
+                }
+            }
+            else if (op == 3) {
+                cout << num << " * " << num << " | ";
+                cout << num * num;
+            }
+
+            cout << " |" << endl;
+        }
+
+        cout << endl; 
+    }
+
+    return 0;
+}
